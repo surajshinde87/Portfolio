@@ -1,8 +1,12 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { Mail, Phone, Send, MessageSquare } from "lucide-react";
 import emailjs from "@emailjs/browser";
 import toast, { Toaster } from "react-hot-toast";
+import ReCAPTCHA from "react-google-recaptcha";
+
+
+const RECAPTCHA_SITE_KEY = "6Lek8OMtAAAAABPUzDMtxlaOZcAnwCVl2i76wTBS";
 
 export const Contact = () => {
   const [formData, setFormData] = useState({
@@ -11,6 +15,9 @@ export const Contact = () => {
     message: "",
   });
 
+  const recaptchaRef = useRef(null);
+  const [captchaToken, setCaptchaToken] = useState(null);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
@@ -18,10 +25,19 @@ export const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    // Block submission if captcha isn't completed
+    if (!captchaToken) {
+      toast.error("Please verify that you're not a robot.");
+      return;
+    }
+
     toast.loading("Sending your message...", { id: "email-toast" });
 
     try {
-      // 1️⃣ Send email to yourself
+      // Single send: the auto-reply to the user is handled by the
+      // "Auto-Reply" tab of template_fwralaq in the EmailJS dashboard.
+      // (A reCAPTCHA token can only be verified once.)
       await emailjs.send(
         "service_8vkwpdx",
         "template_fwralaq",
@@ -29,29 +45,22 @@ export const Contact = () => {
           to_name: formData.name,
           to_email: formData.email,
           message: formData.message,
+          "g-recaptcha-response": captchaToken,
         },
         "hR0oGdKBUyxSWWiGd"
       );
 
-      // 2️⃣ Send auto-reply to user
-      await emailjs.send(
-        "service_8vkwpdx",
-        "template_oddpq1l",
-        {
-          to_name: formData.name,
-          to_email: formData.email,
-          reply_to: "surajpshinde8767@gmail.com", // your email
-        },
-        "hR0oGdKBUyxSWWiGd"
-      );
-
-      toast.success("Message sent", {
-        id: "email-toast",
-      });
+      toast.success("Message sent", { id: "email-toast" });
       setFormData({ name: "", email: "", message: "" });
     } catch (error) {
       console.error(error);
-      toast.error("Failed to send the message. Try again!", { id: "email-toast" });
+      toast.error("Failed to send the message. Try again!", {
+        id: "email-toast",
+      });
+    } finally {
+      // Tokens are single-use, so always reset
+      recaptchaRef.current?.reset();
+      setCaptchaToken(null);
     }
   };
 
@@ -232,11 +241,27 @@ export const Contact = () => {
               />
             </div>
 
+            {/* Google reCAPTCHA */}
+            <div className="flex justify-center overflow-x-auto">
+              <ReCAPTCHA
+                ref={recaptchaRef}
+                sitekey={RECAPTCHA_SITE_KEY}
+                onChange={(token) => setCaptchaToken(token)}
+                onExpired={() => setCaptchaToken(null)}
+                theme={
+                  document.documentElement.classList.contains("dark")
+                    ? "dark"
+                    : "light"
+                }
+              />
+            </div>
+
             <motion.button
               whileHover={{ y: -3, boxShadow: "0 16px 32px rgba(37,99,235,0.4)" }}
               whileTap={{ y: 1, scale: 0.98 }}
               type="submit"
-              className="w-full flex justify-center items-center px-6 py-3.5 bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-semibold rounded-2xl shadow-[0_10px_24px_rgba(37,99,235,0.35),inset_0_1px_0_rgba(255,255,255,0.3)] transition-all"
+              disabled={!captchaToken}
+              className="w-full flex justify-center items-center px-6 py-3.5 bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-semibold rounded-2xl shadow-[0_10px_24px_rgba(37,99,235,0.35),inset_0_1px_0_rgba(255,255,255,0.3)] transition-all disabled:opacity-60 disabled:cursor-not-allowed"
             >
               <Send className="w-5 h-5 mr-2" />
               Send Message
