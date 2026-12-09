@@ -40,9 +40,9 @@ export const Hero = () => {
             <Typewriter
               options={{
                 strings: [
-                  "Software Developer",
-                  "MERN Stack Developer",
-                  "Java Full Stack Developer",
+                  "Full Stack Software Developer",
+                  "Building with Java & Spring Boot",
+                  "React.js & TypeScript Developer",
                 ],
                 autoStart: true,
                 loop: true,
@@ -51,7 +51,7 @@ export const Hero = () => {
           </div>
 
           <p className="text-base sm:text-lg md:text-lg text-gray-600 dark:text-gray-400 mb-6 max-w-md sm:max-w-lg md:max-w-xl mx-auto md:mx-0">
-            I design and build scalable, modern, responsive applications — blending creativity with technical expertise to deliver impactful solutions.
+            I’m a Full Stack Software Developer proficient in Java, Spring Boot, and React.js, based in Pune, Maharashtra. I build scalable, responsive web applications and enjoy solving real-world problems with technology.
           </p>
 
           {/* Resume & CTA */}
@@ -72,8 +72,8 @@ export const Hero = () => {
           <div className="flex gap-4 justify-center md:justify-start mt-2">
             {[
               { label: "Suraj Shinde on GitHub", icon: <Github size={22} />, link: "https://github.com/surajshinde87", hover: "hover:text-gray-700 dark:hover:text-gray-200" },
-              { label: "Suraj Shinde on LinkedIn", icon: <Linkedin size={22} />, link: "https://www.linkedin.com/in/suraj-shinde-1039a42ba/", hover: "hover:text-blue-500" },
-              { label: "Email Suraj Shinde", icon: <Mail size={22} />, link: "mailto:jsurajpshinde@gmail.com", hover: "hover:text-green-500" },
+              { label: "Suraj Shinde on LinkedIn", icon: <Linkedin size={22} />, link: "https://www.linkedin.com/in/surajshinde87", hover: "hover:text-blue-500" },
+              { label: "Email Suraj Shinde", icon: <Mail size={22} />, link: "mailto:surajpshinde8767@gmail.com", hover: "hover:text-green-500" },
             ].map((social, idx) => (
               <motion.a
                 key={idx}
