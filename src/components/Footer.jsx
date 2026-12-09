@@ -6,7 +6,7 @@ import { motion } from 'framer-motion';
 export const Footer = () => {
   const socials = [
     { name: 'Suraj Shinde on GitHub', icon: <Github className="w-5 h-5" />, link: 'https://github.com/surajshinde87', gradient: 'from-gray-500 to-gray-700' },
-    { name: 'Suraj Shinde on LinkedIn', icon: <Linkedin className="w-5 h-5" />, link: 'https://www.linkedin.com/in/suraj-shinde-1039a42ba/', gradient: 'from-blue-500 to-cyan-500' },
+    { name: 'Suraj Shinde on LinkedIn', icon: <Linkedin className="w-5 h-5" />, link: 'https://www.linkedin.com/in/surajshinde87', gradient: 'from-blue-500 to-cyan-500' },
     { name: 'Suraj Shinde on Twitter / X', icon: <Twitter className="w-5 h-5" />, link: 'https://x.com/surajshinde_87', gradient: 'from-sky-400 to-blue-500' },
     { name: 'Email Suraj Shinde', icon: <Mail className="w-5 h-5" />, link: 'mailto:surajpshinde8767@gmail.com', gradient: 'from-green-500 to-emerald-500' },
   ];
@@ -30,7 +30,7 @@ export const Footer = () => {
               /&gt;
             </h3>
             <p className="text-gray-400 max-w-xs">
-              Full Stack Software Developer crafting scalable, modern web applications.
+              Full Stack Software Developer proficient in Java, based in Pune, Maharashtra, building scalable web applications with modern technologies.
             </p>
           </div>
 

@@ -127,7 +127,7 @@ const Blog = () => {
           className="text-center mt-14"
         >
           <motion.a
-            href="https://surajshinde.hashnode.dev/"
+            href="https://hashnode.com/@surajshinde"
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ y: -3, boxShadow: "0 16px 32px rgba(0,0,0,0.25)" }}
