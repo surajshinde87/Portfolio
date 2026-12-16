@@ -1,199 +1,22 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Github, ExternalLink, Folder, Sparkles } from "lucide-react";
-import medicheck from "../images/medicheck.png";
-import gemini from "../images/gemini.png";
-import recipechef from "../images/ai-recipe-chef.png";
-import agrisync from "../images/agrisync.png";
-import web_quize from "../images/web quiz.png";
-import healthcare_dashborad from "../images/healthcare dashboard.png";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
+import medicheckImage from "../images/medicheck.png";
+import geminiImage from "../images/gemini.png";
+import recipeImage from "../images/ai-recipe-chef.png";
+import agrisyncImage from "../images/agrisync.png";
+import quizImage from "../images/web quiz.png";
+import healthcareImage from "../images/healthcare dashboard.png";
 
 const projects = [
-  {
-    title: "MediCheck – Doctor Appointment Booking System",
-    description:
-      "A full-stack web application for booking doctor appointments with features like user authentication, appointment scheduling, and payment integration.",
-    image: medicheck,
-    technologies: ["React", "Tailwind CSS", "Node.js", "MongoDB", "Express.js", "Razorpay"],
-    live: "https://medichecks.netlify.app/",
-    gradient: "from-blue-500 to-cyan-500",
-  },
-  {
-    title: "AgriSync – Agriculture Marketplace Platform",
-    description:
-      "A Java full-stack platform connecting Farmers, Buyers, and Drivers for direct crop trading and delivery management.",
-    image: agrisync,
-    technologies: ["React.js", "Java", "Spring Boot", "MySQL", "Hibernate", "JWT", "WebSocket", "REST APIs"],
-    live: "https://github.com/surajshinde87/AgriSync.git",
-    gradient: "from-green-500 to-emerald-500",
-  },
-  {
-    title: "AI Recipe Chef – AI-Based Recipe Generation Platform",
-    description:
-      "An AI-powered full-stack application that generates complete recipes, ingredient quantities, and cooking steps based on user-entered ingredients using Spring AI and Ollama.",
-    image: recipechef,
-    technologies: ["React.js", "Java", "Spring Boot", "Spring AI", "Ollama", "Framer Motion", "REST APIs"],
-    live: "https://github.com/surajshinde87/Spring-AI/tree/main/recipe-suggester",
-    gradient: "from-orange-500 to-red-500",
-  },
-  {
-    title: "HealthCare Dashboard",
-    description: "A responsive healthcare dashboard UI showcasing patient data, appointments, and analytics.",
-    image: healthcare_dashborad,
-    technologies: ["React", "HTML", "CSS", "JavaScript", "Responsive Designs", "Media Queries", "Flexbox", "Flat icons"],
-    live: "https://healthcareappdashboard.netlify.app/",
-    gradient: "from-pink-500 to-rose-500",
-  },
-  {
-    title: "Quiz Website",
-    description: "You can test your coding knowledge here by answering the questions.",
-    image: web_quize,
-    technologies: ["HTML", "CSS", "Javascript", "Bootstrap", "Responsive"],
-    live: "https://surajshinde87.github.io/web-quiz/",
-    gradient: "from-yellow-500 to-amber-500",
-  },
-  {
-    title: "Gemini Clone",
-    description: "The modern and responsive website designed to replicate the functionality.",
-    image: gemini,
-    technologies: ["React", "Gemini Api", "Tailwind CSS", "Node.js"],
-    live: "https://gemini-clone-surajshinde.netlify.app/",
-    gradient: "from-indigo-500 to-purple-500",
-  },
+ {title:"Shinde Dairy Farm",tag:"REAL BUSINESS · CURRENTLY IN USE",kind:"business",desc:"A practical digital system for a family-run dairy business. I noticed that daily morning and evening milk receipts were being collected and stored in a box, making records difficult to search and review. I built an application that scans receipts, reads the information and fills the records, while also allowing the family to enter and manage records manually.",problem:"Daily paper receipts were difficult to organise, retrieve and use for tracking.",solution:"Receipt scanning and structured digital records, with manual entry when needed.",outcome:"The family now uses the application to manage dairy records and review information in one place.",url:"https://shindedairyfarm.netlify.app/",stack:["Receipt scanning","Milk records","Expenses","Payment cycles","Reports","Cow management","Marathi & English"],mark:"SDF"},
+ {title:"HisabLoop",tag:"INDEPENDENT PRODUCT INITIATIVE",kind:"product",desc:"An expense-management product initiative exploring a simpler way for small teams to submit bills, confirm extracted details and manage reimbursement approvals.",problem:"Small teams can lose time collecting bills and following up on expense approvals.",solution:"A WhatsApp-friendly expense workflow concept with receipt capture, confirmation and approval stages.",outcome:"An independent product being developed and validated; presented here as a product initiative, not a completed client deployment.",url:"https://hisabloop.netlify.app/",stack:["Expense workflows","Receipt capture concept","Approvals","Small teams"],mark:"HL"},
+ {title:"AgriSync",image:agrisyncImage,tag:"FULL-STACK APPLICATION",desc:"An agriculture marketplace concept connecting farmers, buyers and drivers, with role-based access, REST APIs, OTP/JWT authentication and real-time notifications.",url:"https://github.com/surajshinde87/AgriSync",stack:["Java","Spring Boot","React","JWT / OTP","WebSockets"],mark:"AS"},
+ {title:"AI Recipe Chef",image:recipeImage,tag:"AI-POWERED APPLICATION",desc:"A full-stack recipe assistant that generates recipes, ingredient quantities and cooking steps from ingredients supplied by the user.",url:"https://github.com/surajshinde87/Spring-AI/tree/main/recipe-suggester",stack:["Java","Spring Boot","Spring AI","Ollama","React"],mark:"RC"},
+ {title:"MediCheck",image:medicheckImage,tag:"HEALTHCARE APPLICATION",desc:"A doctor appointment booking application with authentication, appointment scheduling and payment integration.",url:"https://medichecks.netlify.app/",stack:["React","Node.js","Express","MongoDB","Razorpay"],mark:"MC"},
+ {title:"Healthcare Dashboard",image:healthcareImage,tag:"DASHBOARD UI",desc:"A responsive healthcare dashboard interface designed to present patient information, appointments and analytics clearly.",url:"https://healthcareappdashboard.netlify.app/",stack:["React","JavaScript","CSS","Responsive UI"],mark:"HD"},
+ {title:"Quiz Website",image:quizImage,tag:"INTERACTIVE WEB PROJECT",desc:"A responsive quiz website where visitors can test their coding knowledge through question-based challenges.",url:"https://surajshinde87.github.io/web-quiz/",stack:["HTML","CSS","JavaScript","Bootstrap"],mark:"QZ"},
+ {title:"Gemini Clone",image:geminiImage,tag:"AI-INSPIRED WEB INTERFACE",desc:"A modern, responsive AI chat interface built to explore conversational user experiences and API integration.",url:"https://gemini-clone-surajshinde.netlify.app/",stack:["React","Gemini API","Tailwind CSS","Node.js"],mark:"AI"}
 ];
-
-export const Projects = () => {
-  return (
-    <section
-      id="projects"
-      className="relative py-24 overflow-hidden bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800"
-    >
-      {/* Ambient glow blobs */}
-      <div className="absolute top-0 left-0 w-96 h-96 bg-blue-400/15 dark:bg-blue-600/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-purple-400/15 dark:bg-purple-600/10 rounded-full blur-3xl" />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Title */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <span className="inline-block mb-4 px-4 py-1.5 rounded-full text-sm font-semibold text-blue-600 dark:text-blue-400 bg-white/70 dark:bg-gray-800/70 backdrop-blur-md shadow-[0_4px_12px_rgba(59,130,246,0.2),inset_0_1px_0_rgba(255,255,255,0.6)] dark:shadow-[0_4px_12px_rgba(0,0,0,0.4)] border border-white/50 dark:border-gray-700/50">
-            💼 Selected work
-          </span>
-          <h2 className="text-4xl font-extrabold text-gray-900 dark:text-white mb-3">
-            Featured{" "}
-            <span className="bg-gradient-to-r from-blue-600 via-indigo-500 to-purple-500 bg-clip-text text-transparent">
-              Projects
-            </span>
-          </h2>
-          <p className="text-lg text-gray-600 dark:text-gray-300">
-            A selection of my most recent and impactful work
-          </p>
-        </motion.div>
-
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" style={{ perspective: "1500px" }}>
-          {projects.map((project, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              viewport={{ once: true }}
-              whileHover={{ y: -10, rotateX: 4, rotateY: -4, scale: 1.02 }}
-              className="group relative rounded-3xl overflow-hidden bg-white/80 dark:bg-gray-800/80 backdrop-blur-md border border-white/60 dark:border-gray-700/50 shadow-[0_10px_30px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.7)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.4)] hover:shadow-[0_24px_55px_rgba(99,102,241,0.25)] dark:hover:shadow-[0_24px_55px_rgba(99,102,241,0.2)] transition-shadow duration-300"
-            >
-              {/* Top accent gradient bar */}
-              <div className={`h-1.5 w-full bg-gradient-to-r ${project.gradient}`} />
-
-              {/* Image with Overlay */}
-              <div className="relative h-52 overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={`${project.title} - Project by Suraj Shinde`}
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
-
-                {/* Folder icon badge */}
-                <div className="absolute top-4 left-4">
-                  <div className={`relative w-11 h-11 flex items-center justify-center rounded-2xl bg-gradient-to-br ${project.gradient} text-white shadow-[0_8px_20px_rgba(0,0,0,0.3),inset_0_1px_0_rgba(255,255,255,0.4)]`}>
-                    <Folder className="w-5 h-5" />
-                  </div>
-                </div>
-
-                {/* Live demo button on hover */}
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                  <motion.a
-                    href={project.live}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`View project details for ${project.title}`}
-                    whileHover={{ scale: 1.06, y: -2 }}
-                    whileTap={{ scale: 0.97 }}
-                    className={`px-5 py-2.5 bg-gradient-to-r ${project.gradient} text-white rounded-xl flex items-center gap-2 font-semibold shadow-[0_10px_24px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.3)]`}
-                  >
-                    <ExternalLink className="w-4 h-4" /> View Project
-                  </motion.a>
-                </div>
-              </div>
-
-              {/* Card Content */}
-              <div className="p-6">
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 line-clamp-2">
-                  {project.title}
-                </h3>
-                <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 line-clamp-3">
-                  {project.description}
-                </p>
-
-                {/* Technologies */}
-                <div className="flex flex-wrap gap-2">
-                  {project.technologies.map((tech, i) => (
-                    <span
-                      key={i}
-                      className="px-3 py-1 text-xs font-medium rounded-full bg-gray-100/80 dark:bg-gray-700/80 text-gray-700 dark:text-gray-300 shadow-[inset_0_1px_2px_rgba(0,0,0,0.06)] dark:shadow-[inset_0_1px_2px_rgba(0,0,0,0.3)] border border-white/50 dark:border-gray-600/40"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-
-        {/* Sister's portfolio shoutout */}
-        {/* <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          viewport={{ once: true }}
-          className="text-center mt-16"
-        >
-       
-          <motion.a
-            href="https://mansiunge.vercel.app/projects"
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ y: -4, boxShadow: "0 16px 36px rgba(236,72,153,0.4)" }}
-            whileTap={{ y: 1, scale: 0.98 }}
-            className="inline-flex items-center gap-3 px-7 py-3.5 rounded-2xl font-semibold text-white bg-gradient-to-br from-pink-500 via-purple-500 to-indigo-500 shadow-[0_10px_28px_rgba(168,85,247,0.35),inset_0_1px_0_rgba(255,255,255,0.3)] transition-all"
-          >
-            <div className="relative w-7 h-7 flex items-center justify-center rounded-xl bg-white/20 backdrop-blur-sm">
-              <Sparkles className="w-4 h-4" />
-            </div>
-            View My Sister's Work
-            <ExternalLink className="w-4 h-4" />
-          </motion.a>
-        </motion.div> */}
-      </div>
-    </section>
-  );
-};
+const DairyPreview=()=> <div className="relative h-56 overflow-hidden bg-neutral-100"><img src="/images/shinde-dairy-farm.svg" alt="Screenshot of the Shinde Dairy Farm application settings page" loading="lazy" decoding="async" className="h-full w-full object-cover object-top transition duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.055]"/><div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent transition-opacity duration-500 group-hover:opacity-75"/><span className="absolute bottom-5 left-6 text-[10px] font-semibold tracking-[.2em] text-white">LIVE FAMILY BUSINESS APPLICATION</span></div>;
+export const Projects=()=> <section id="projects" className="section-light py-28"><div className="mx-auto max-w-7xl px-6 lg:px-10"><div className="flex flex-col justify-between gap-6 md:flex-row md:items-end"><div><p className="eyebrow">Selected work</p><h2 className="section-heading">Built for real<br/><span className="text-neutral-400">needs and people.</span></h2></div><p className="max-w-sm text-sm leading-7 text-neutral-500">Real-world business software, independent product work and full-stack applications. Each project is described honestly by its current status.</p></div><div className="mt-16 grid gap-6 md:grid-cols-2">{projects.map((p,i)=><motion.article key={p.title} initial={{opacity:0,y:34,rotateX:3,scale:.985}} whileInView={{opacity:1,y:0,rotateX:0,scale:1}} viewport={{once:true,amount:.12}} transition={{duration:.72,delay:(i%2)*.09,ease:[.22,1,.36,1]}} whileHover={{y:-9,rotateX:1.4,rotateY:i%2===0?-.7:.7,scale:1.008}} style={{transformStyle:"preserve-3d",transformOrigin:"center top",willChange:"transform"}} className="group overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-[0_12px_38px_rgba(0,0,0,.035)] transition-[box-shadow,border-color] duration-500 hover:border-neutral-300 hover:shadow-[0_28px_75px_rgba(0,0,0,.13)]"><div className="relative">{p.kind==="business"?<DairyPreview/>:p.image?<div className="relative h-56 overflow-hidden bg-neutral-100"><img src={p.image} alt={p.title+" application preview"} loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-[1.055]"/><div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent transition-opacity duration-500 group-hover:opacity-75"/><span className="absolute bottom-5 left-6 text-[10px] font-semibold tracking-[.2em] text-white">{p.tag}</span></div>:<div className="relative flex h-56 items-center justify-center overflow-hidden bg-[#f2f2f2] text-neutral-900"><div className="absolute inset-0 opacity-40" style={{backgroundImage:"linear-gradient(#ddd 1px,transparent 1px),linear-gradient(90deg,#ddd 1px,transparent 1px)",backgroundSize:"32px 32px"}}/><div className="relative flex h-28 w-28 items-center justify-center rounded-full border border-neutral-300 bg-white/70 text-3xl font-semibold tracking-[-.08em] transition duration-700 ease-[cubic-bezier(.2,.8,.2,1)] group-hover:scale-110 group-hover:rotate-[-5deg]">{p.mark}</div><span className="absolute bottom-5 left-6 text-[10px] font-semibold tracking-[.2em] text-neutral-500">{p.tag}</span></div>}<a href={p.url} target="_blank" rel="noreferrer" aria-label={`Open ${p.title}`} className="absolute right-5 top-5 rounded-full border border-current/20 bg-white/90 p-3 text-black transition hover:bg-black hover:text-white"><ArrowUpRight size={17}/></a></div><div className="p-7 sm:p-8"><div className="flex items-start justify-between gap-4"><div><p className="mb-2 text-[9px] font-bold tracking-[.18em] text-neutral-400">{p.tag}</p><h3 className="text-2xl font-semibold tracking-tight">{p.title}</h3></div><span className="text-xs text-neutral-400">0{i+1}</span></div><p className="mt-4 min-h-24 text-sm leading-7 text-neutral-500 transition-colors duration-300 group-hover:text-neutral-700">{p.desc}</p>{p.problem&&<div className="mt-5 space-y-3 border-t border-neutral-100 pt-5 text-xs leading-6"><p><strong className="text-neutral-800">Problem:</strong> <span className="text-neutral-500">{p.problem}</span></p><p><strong className="text-neutral-800">Approach:</strong> <span className="text-neutral-500">{p.solution}</span></p><p><strong className="text-neutral-800">Impact:</strong> <span className="text-neutral-500">{p.outcome}</span></p></div>}<div className="mt-6 flex flex-wrap gap-2">{p.stack.map(t=><span key={t} className="rounded-full border border-neutral-200 px-3 py-1.5 text-[11px] text-neutral-500">{t}</span>)}</div><a href={p.url} target="_blank" rel="noreferrer" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold transition-all duration-300 group-hover:gap-3">View project <ExternalLink size={15}/></a></div></motion.article>)}</div></div></section>;

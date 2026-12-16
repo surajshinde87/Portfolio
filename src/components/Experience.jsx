@@ -1,153 +1,65 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Server, Code2, Layout } from "lucide-react";
+import { ArrowUpRight, Briefcase, Calendar, Layers } from "lucide-react";
 
-const experiences = [
+const roles = [
   {
-    role: "Jr. Software Developer",
-    company: "Dakshabhi IT Solutions Pvt. Ltd.",
-    duration: "Feb 2026 -Present",
-    period: "Current Role",
-    responsibilities: [
-      "Developing scalable applications using Java, React, and Spring Boot.",
-      "Working on CI/CD pipelines and automation using Jenkins.",
-      "Contributing to the Electronic Visa (e-Visa) project for efficient digital processing.",
-      "Collaborating with cross-functional teams to build and maintain robust systems.",
-      "Debugging and optimizing application performance across frontend and backend.",
+    number:"01", role:"Software Developer", company:"Dakshabhi IT Solutions Pvt. Ltd.", date:"Feb 2026 — Present", kind:"Professional experience",
+    intro:"Working across business-critical web platforms, from visa application systems to a modular, multi-tenant ERP product.",
+    points:[
+      "Developing Electronic Visa (ESTA & ETA) systems and a multi-tenant, modular Unified ERP platform using Java, Spring Boot, React and TypeScript.",
+      "Building a shared Generic ERP core with installable industry-specific applications and modules for CRM, finance, invoicing, document management, notifications and reporting.",
+      "Developing modular backend components with Spring Modulith, Spring Data JPA and Hibernate on PostgreSQL, with schema versioning through Flyway.",
+      "Implementing authentication and authorization using Keycloak, OIDC and Spring Security OAuth2, including tenant isolation and permission-based access control.",
+      "Working with RabbitMQ for asynchronous messaging and background jobs, and contributing to AI-enabled ERP capabilities.",
+      "Contributing to CI/CD, testing and deployment workflows using Jenkins, Docker, Git, JUnit 5, Mockito and AssertJ."
     ],
-    icon: <Server className="w-7 h-7" />,
-    gradient: "from-blue-500 to-indigo-500",
-    active: true,
+    stack:["Java","Spring Boot","Spring Modulith","React","TypeScript","PostgreSQL","Keycloak","RabbitMQ","Docker"]
   },
   {
-    role: "Software Intern",
-    company: "PRYM Aerospace Pvt. Ltd.",
-    duration: "Oct 2025 - Jan 2026",
-    period: "Internship",
-    responsibilities: [
-      "Developed efficient backend systems using Python and Flask.",
-      "Integrated APIs to enhance functionality and streamline workflows.",
-      "Collaborated with teams to optimize server-side performance.",
-      "Assisted in database management and troubleshooting backend issues.",
+    number:"02", role:"Software Engineering Intern", company:"PRYM Aerospace Pvt. Ltd.", date:"Oct 2024 — Jan 2025", kind:"Internship",
+    intro:"Contributed to Crop Pilot, an AI/ML crop-advisory application that brings satellite and weather information into a practical farmer-facing experience.",
+    points:[
+      "Worked on the Crop Pilot AI/ML crop advisory platform using satellite imagery and weather data.",
+      "Contributed to React interfaces, Node.js and Express APIs, MongoDB integration and application delivery."
     ],
-    icon: <Code2 className="w-7 h-7" />,
-    gradient: "from-purple-500 to-pink-500",
-    active: false,
-  },
-  {
-    role: "Frontend Developer",
-    company: "Octanet Services Pvt. Ltd.",
-    duration: "June 2025 - Sept 2025",
-    period: "Internship",
-    responsibilities: [
-      "Designed and implemented responsive user interfaces using React.js and Tailwind CSS.",
-      "Developed and optimized interactive components to enhance user engagement and functionality.",
-      "Improved website performance and accessibility through efficient coding practices and debugging.",
-    ],
-    icon: <Layout className="w-7 h-7" />,
-    gradient: "from-indigo-500 to-blue-500",
-    active: false,
-  },
+    stack:["React","Node.js","Express","MongoDB","JWT","NDVI","Weather APIs"]
+  }
 ];
 
-export const Experience = () => {
-  return (
-    <section
-      id="experience"
-      className="relative py-24 overflow-hidden bg-gradient-to-b from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800"
-    >
-      {/* Ambient glow blobs */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-blue-400/15 dark:bg-blue-600/10 rounded-full blur-3xl" />
-      <div className="absolute bottom-10 left-0 w-80 h-80 bg-purple-400/15 dark:bg-purple-600/10 rounded-full blur-3xl" />
-
-      <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-
-        {/* Section Heading */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          viewport={{ once: true }}
-          className="text-center mb-16"
-        >
-          <span className="inline-block mb-4 px-4 py-1.5 rounded-full text-sm font-semibold text-blue-600 dark:text-blue-400 bg-white/70 dark:bg-gray-800/70 backdrop-blur-md shadow-[0_4px_12px_rgba(59,130,246,0.2),inset_0_1px_0_rgba(255,255,255,0.6)] dark:shadow-[0_4px_12px_rgba(0,0,0,0.4)] border border-white/50 dark:border-gray-700/50">
-            🚀 Career path
-          </span>
-          <h2 className="text-4xl font-extrabold text-gray-900 dark:text-white mb-3">
-            Work{" "}
-            <span className="bg-gradient-to-r from-blue-600 via-indigo-500 to-purple-500 bg-clip-text text-transparent">
-              Experience
-            </span>
-          </h2>
-          <p className="text-lg text-gray-600 dark:text-gray-300">
-            My professional journey so far
-          </p>
-        </motion.div>
-
-        {/* Timeline */}
-        <div className="relative">
-          {/* Vertical line */}
-          <div className="absolute left-7 sm:left-9 top-0 bottom-0 w-px bg-gradient-to-b from-blue-400 via-purple-400 to-pink-400 dark:from-blue-600 dark:via-purple-600 dark:to-pink-600 opacity-40" />
-
-          <div className="space-y-8">
-            {experiences.map((experience, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.12 }}
-                viewport={{ once: true }}
-                className="relative flex gap-5 sm:gap-7"
-              >
-                {/* Timeline node */}
-                <div className="relative flex-shrink-0 z-10">
-                  <div className={`absolute inset-0 rounded-2xl bg-gradient-to-br ${experience.gradient} opacity-30 blur-lg`} />
-                  <div className={`relative flex items-center justify-center w-14 h-14 sm:w-[68px] sm:h-[68px] rounded-2xl bg-gradient-to-br ${experience.gradient} text-white shadow-[0_8px_24px_rgba(0,0,0,0.2),inset_0_1px_0_rgba(255,255,255,0.4)]`}>
-                    {experience.icon}
-                  </div>
-                  {experience.active && (
-                    <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                      <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-green-500 border-2 border-white dark:border-gray-900"></span>
-                    </span>
-                  )}
-                </div>
-
-                {/* Card */}
-                <motion.div
-                  whileHover={{ y: -6, scale: 1.01 }}
-                  className="flex-1 bg-white/80 dark:bg-gray-800/80 backdrop-blur-md border border-white/60 dark:border-gray-700/50 rounded-3xl p-6 sm:p-8 shadow-[0_10px_30px_rgba(0,0,0,0.08),inset_0_1px_0_rgba(255,255,255,0.7)] dark:shadow-[0_10px_30px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.04)] hover:shadow-[0_20px_45px_rgba(99,102,241,0.2)] dark:hover:shadow-[0_20px_45px_rgba(99,102,241,0.15)] transition-shadow duration-300"
-                >
-                  {/* Header */}
-                  <div className="flex flex-wrap items-start justify-between gap-2 mb-4">
-                    <div>
-                      <h3 className="text-xl font-bold text-gray-900 dark:text-white">
-                        {experience.role}
-                      </h3>
-                      <p className="text-sm text-gray-500 dark:text-gray-400 mt-0.5">
-                        {experience.company}
-                      </p>
-                    </div>
-                    <span className={`text-xs font-semibold px-3 py-1.5 rounded-full text-white bg-gradient-to-r ${experience.gradient} shadow-[0_4px_12px_rgba(0,0,0,0.15)]`}>
-                      {experience.duration}
-                    </span>
-                  </div>
-
-                  {/* Responsibilities */}
-                  <ul className="space-y-2.5 text-gray-700 dark:text-gray-300 leading-relaxed">
-                    {experience.responsibilities.map((task, taskIndex) => (
-                      <li key={taskIndex} className="flex items-start gap-3">
-                        <span className={`mt-2 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-gradient-to-r ${experience.gradient}`} />
-                        <span>{task}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </motion.div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
+export const Experience = () => (
+  <section id="experience" className="relative overflow-hidden bg-[#f1f0ed] py-28 text-neutral-950">
+    <div className="absolute right-0 top-0 h-full w-[34%] bg-[linear-gradient(90deg,transparent,rgba(0,0,0,.018))]"/>
+    <div className="relative mx-auto max-w-7xl px-6 lg:px-10">
+      <div className="grid gap-8 lg:grid-cols-[.72fr_1.28fr] lg:items-end">
+        <div><p className="eyebrow">Career journal / 02</p><h2 className="section-heading">The work behind<br/><span className="text-neutral-400">the work.</span></h2></div>
+        <p className="max-w-xl pb-2 text-base leading-8 text-neutral-500">A record of the teams, products and engineering problems that have shaped how I think about building software.</p>
       </div>
-    </section>
-  );
-};
+      <div className="relative mt-16 space-y-8 before:absolute before:bottom-10 before:left-[19px] before:top-8 before:w-px before:bg-neutral-300 lg:before:left-[2.1rem]">
+        {roles.map((r,i)=>(
+          <motion.article key={r.number} initial={{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{duration:.65,delay:i*.08}} className="relative grid gap-7 pl-14 lg:grid-cols-[.34fr_1fr] lg:gap-12 lg:pl-28" style={{perspective:"1400px"}}>
+            <div className="absolute left-0 top-1 flex h-10 w-10 items-center justify-center rounded-full border border-neutral-300 bg-[#f1f0ed] font-mono text-[10px] text-neutral-500 shadow-[0_0_0_7px_#f1f0ed] lg:left-4">{r.number}</div>
+            <div className="pt-1 lg:sticky lg:top-28 lg:self-start">
+              <p className="font-mono text-[10px] uppercase tracking-[.2em] text-neutral-400">{r.kind}</p>
+              <div className="mt-5 flex items-center gap-2 text-xs text-neutral-500"><Calendar size={14}/>{r.date}</div>
+              <div className="mt-3 flex items-center gap-2 text-xs text-neutral-500"><Briefcase size={14}/>{r.company}</div>
+              <div className="mt-7 hidden items-center gap-2 text-[10px] uppercase tracking-[.18em] text-neutral-400 lg:flex"><Layers size={13}/> Experience file</div>
+            </div>
+            <div whileHover={{y:-7,rotateX:1.2,rotateY:-.8,scale:1.006}} style={{transformStyle:"preserve-3d",transformOrigin:"center"}} className="journal-card group relative overflow-hidden rounded-2xl border border-neutral-200/90 bg-[#faf9f6] p-7 shadow-[0_14px_45px_rgba(0,0,0,.045)] transition-shadow duration-500 hover:shadow-[0_28px_75px_rgba(0,0,0,.12)] sm:p-10">
+              <div className="pointer-events-none absolute right-0 top-0 h-40 w-40 bg-[radial-gradient(circle_at_top_right,rgba(0,0,0,.075),transparent_70%)] transition-opacity duration-500 group-hover:opacity-70"/><div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"/>
+              <div className="relative flex flex-wrap items-start justify-between gap-3 border-b border-dashed border-neutral-200 pb-6">
+                <div><p className="font-mono text-[10px] uppercase tracking-[.2em] text-neutral-400">Field notes / {r.number}</p><h3 className="mt-3 font-[Manrope] text-2xl font-semibold tracking-tight sm:text-3xl">{r.role}</h3><p className="mt-3 max-w-2xl text-sm leading-7 text-neutral-500">{r.intro}</p></div>
+                <ArrowUpRight className="mt-1 text-neutral-300" size={20}/>
+              </div>
+              <div className="relative mt-6 space-y-0">
+                {r.points.map((p,j)=><div key={j} className="grid grid-cols-[2rem_1fr] gap-3 border-b border-neutral-100 py-4 last:border-0"><span className="pt-1 font-mono text-[10px] text-neutral-300 transition-colors duration-300 group-hover:text-neutral-700">0{j+1}</span><p className="text-sm leading-7 text-neutral-600 transition-colors duration-300 group-hover:text-neutral-800">{p}</p></div>)}
+              </div>
+              <div className="relative mt-7 border-t border-dashed border-neutral-200 pt-5"><p className="mb-3 font-mono text-[9px] uppercase tracking-[.22em] text-neutral-400">Tools & technologies</p><div className="flex flex-wrap gap-2">{r.stack.map(s=><span key={s} className="rounded-md border border-neutral-200 bg-white px-3 py-1.5 text-[10px] font-medium text-neutral-600">{s}</span>)}</div></div>
+            </div>
+          </motion.article>
+        ))}
+      </div>
+      <p className="mt-12 max-w-3xl pl-14 text-xs leading-6 text-neutral-400 lg:pl-28">Employer project details are shared at a high level and describe my contributions only. Confidential implementation details and proprietary materials are not included.</p>
+    </div>
+  </section>
+);
