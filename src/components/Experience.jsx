@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { ArrowUpRight, BriefcaseBusiness, CalendarDays, Layers3 } from "lucide-react";
+import { ArrowUpRight, Briefcase, Calendar, Layers } from "lucide-react";
 
 const roles = [
   {
@@ -41,9 +41,9 @@ export const Experience = () => (
             <div className="absolute left-0 top-1 flex h-10 w-10 items-center justify-center rounded-full border border-neutral-300 bg-[#f1f0ed] font-mono text-[10px] text-neutral-500 shadow-[0_0_0_7px_#f1f0ed] lg:left-4">{r.number}</div>
             <div className="pt-1 lg:sticky lg:top-28 lg:self-start">
               <p className="font-mono text-[10px] uppercase tracking-[.2em] text-neutral-400">{r.kind}</p>
-              <div className="mt-5 flex items-center gap-2 text-xs text-neutral-500"><CalendarDays size={14}/>{r.date}</div>
-              <div className="mt-3 flex items-center gap-2 text-xs text-neutral-500"><BriefcaseBusiness size={14}/>{r.company}</div>
-              <div className="mt-7 hidden items-center gap-2 text-[10px] uppercase tracking-[.18em] text-neutral-400 lg:flex"><Layers3 size={13}/> Experience file</div>
+              <div className="mt-5 flex items-center gap-2 text-xs text-neutral-500"><Calendar size={14}/>{r.date}</div>
+              <div className="mt-3 flex items-center gap-2 text-xs text-neutral-500"><Briefcase size={14}/>{r.company}</div>
+              <div className="mt-7 hidden items-center gap-2 text-[10px] uppercase tracking-[.18em] text-neutral-400 lg:flex"><Layers size={13}/> Experience file</div>
             </div>
             <div className="journal-card relative overflow-hidden rounded-2xl border border-neutral-200/90 bg-[#faf9f6] p-7 shadow-[0_14px_45px_rgba(0,0,0,.035)] sm:p-10">
               <div className="absolute right-0 top-0 h-28 w-28 bg-[radial-gradient(circle_at_top_right,rgba(0,0,0,.055),transparent_70%)]"/>
