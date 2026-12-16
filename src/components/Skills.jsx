@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Code2, Braces, Globe, Layout, Server, Shield, Database, GitBranch, Server, GitBranch, Wrench, Terminal, Wrench, Network, Lock, Layers, FileCode, Monitor, Cloud, Wrench, Code2 } from "lucide-react";
+import { Code2, Braces, Globe, Layout, Server, Shield, Database, GitBranch, Terminal, Wrench, Network, Lock, Layers, FileCode, Monitor, Cloud } from "lucide-react";
 
 const groups = [
  {title:"Frontend engineering",note:"Interfaces that feel clear, fast and considered.",icon:Layout,skills:[["React",Code2],["TypeScript",Braces],["JavaScript",FileCode],["HTML5",Globe],["CSS3",Layout],["Tailwind CSS",Layers],["Next.js",Globe],["Redux Toolkit",Layers]]},
