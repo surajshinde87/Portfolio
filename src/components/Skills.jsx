@@ -3,12 +3,13 @@ import { motion } from "framer-motion";
 import { Code2, Braces, Globe2, PanelsTopLeft, Server, ShieldCheck, Database, Workflow, Container, GitBranch, TestTube2, Terminal, Wrench, Network, LockKeyhole, Layers3, FileCode2, Monitor, Cpu, Cloud, PackageCheck, Bot } from "lucide-react";
 
 const groups = [
- {title:"Frontend engineering",note:"Interfaces that feel clear, fast and considered.",icon:PanelsTopLeft,skills:[["React",Code2],["TypeScript",Braces],["JavaScript",FileCode2],["HTML5",Globe2],["CSS3",PanelsTopLeft],["Tailwind CSS",Layers3]]},
- {title:"Backend & architecture",note:"Reliable application logic and modular systems.",icon:Server,skills:[["Java",Code2],["Spring Boot",Layers3],["Spring Security",ShieldCheck],["Spring Data JPA",Database],["Hibernate",Database],["Spring Modulith",Network],["REST APIs",Workflow]]},
- {title:"Data & messaging",note:"Structured data, migrations and asynchronous workflows.",icon:Database,skills:[["PostgreSQL",Database],["MySQL",Database],["MongoDB",Database],["Flyway",GitBranch],["RabbitMQ",Workflow]]},
+ {title:"Frontend engineering",note:"Interfaces that feel clear, fast and considered.",icon:PanelsTopLeft,skills:[["React",Code2],["TypeScript",Braces],["JavaScript",FileCode2],["HTML5",Globe2],["CSS3",PanelsTopLeft],["Tailwind CSS",Layers3],["Next.js",Globe2],["Redux Toolkit",Layers3]]},
+ {title:"Backend & architecture",note:"Reliable application logic and modular systems.",icon:Server,skills:[["Java",Code2],["Spring Boot",Layers3],["Spring Security",ShieldCheck],["Spring Data JPA",Database],["Hibernate",Database],["Spring Modulith",Network],["REST APIs",Workflow],["Node.js",Server],["Express.js",Server]]},
+ {title:"Data & messaging",note:"Structured data, migrations and asynchronous workflows.",icon:Database,skills:[["PostgreSQL",Database],["MySQL",Database],["MongoDB",Database],["Flyway",GitBranch],["RabbitMQ",Workflow],["SQL",Database],["Firebase",Cloud],["MySQL Workbench",Database],["JDBC",Code2],["JPA",Database]]},
  {title:"Security & identity",note:"Authentication, authorization and access boundaries.",icon:ShieldCheck,skills:[["Keycloak",LockKeyhole],["OAuth2",ShieldCheck],["OpenID Connect",LockKeyhole],["JWT",LockKeyhole]]},
  {title:"DevOps & quality",note:"Build, test, ship and improve with confidence.",icon:Container,skills:[["Docker",Container],["Jenkins",Workflow],["Git",GitBranch],["JUnit 5",TestTube2],["Mockito",TestTube2],["AssertJ",PackageCheck],["Maven",PackageCheck]]},
- {title:"Tools & workflow",note:"The everyday tools behind thoughtful delivery.",icon:Wrench,skills:[["IntelliJ IDEA",Code2],["VS Code",Monitor],["Postman",Network],["Claude Code",Bot],["Terminal",Terminal],["CI/CD",Cloud]]}
+ {title:"Tools & workflow",note:"The everyday tools behind thoughtful delivery.",icon:Wrench,skills:[["IntelliJ IDEA",Code2],["VS Code",Monitor],["Postman",Network],["Claude Code",Bot],["Terminal",Terminal],["CI/CD",Cloud],["GitHub",GitBranch],["Netlify",Cloud],["Vercel",Cloud],["Eclipse",Code2]]},
+ {title:"Distributed systems & performance",note:"Tools and concepts for scalable, observable applications.",icon:Network,skills:[["Microservices",Network],["Apache Kafka",Workflow],["SonarQube",ShieldCheck],["Apache JMeter",TestTube2]]}
 ];
 
 export const Skills = () => (
