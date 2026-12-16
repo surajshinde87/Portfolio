@@ -1,15 +1,15 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Code2, Braces, Globe2, PanelsTopLeft, Server, ShieldCheck, Database, Workflow, Container, GitBranch, TestTube2, Terminal, Wrench, Network, LockKeyhole, Layers3, FileCode2, Monitor, Cloud, PackageCheck, Bot } from "lucide-react";
+import { Code2, Braces, Globe, Layout, Server, Shield, Database, GitBranch, Server, GitBranch, Wrench, Terminal, Wrench, Network, Lock, Layers, FileCode, Monitor, Cloud, Wrench, Code2 } from "lucide-react";
 
 const groups = [
- {title:"Frontend engineering",note:"Interfaces that feel clear, fast and considered.",icon:PanelsTopLeft,skills:[["React",Code2],["TypeScript",Braces],["JavaScript",FileCode2],["HTML5",Globe2],["CSS3",PanelsTopLeft],["Tailwind CSS",Layers3],["Next.js",Globe2],["Redux Toolkit",Layers3]]},
- {title:"Backend & architecture",note:"Reliable application logic and modular systems.",icon:Server,skills:[["Java",Code2],["Spring Boot",Layers3],["Spring Security",ShieldCheck],["Spring Data JPA",Database],["Hibernate",Database],["Spring Modulith",Network],["REST APIs",Workflow],["Node.js",Server],["Express.js",Server]]},
- {title:"Data & messaging",note:"Structured data, migrations and asynchronous workflows.",icon:Database,skills:[["PostgreSQL",Database],["MySQL",Database],["MongoDB",Database],["Flyway",GitBranch],["RabbitMQ",Workflow],["SQL",Database],["Firebase",Cloud],["MySQL Workbench",Database],["JDBC",Code2],["JPA",Database]]},
- {title:"Security & identity",note:"Authentication, authorization and access boundaries.",icon:ShieldCheck,skills:[["Keycloak",LockKeyhole],["OAuth2",ShieldCheck],["OpenID Connect",LockKeyhole],["JWT",LockKeyhole]]},
- {title:"DevOps & quality",note:"Build, test, ship and improve with confidence.",icon:Container,skills:[["Docker",Container],["Jenkins",Workflow],["Git",GitBranch],["JUnit 5",TestTube2],["Mockito",TestTube2],["AssertJ",PackageCheck],["Maven",PackageCheck]]},
- {title:"Tools & workflow",note:"The everyday tools behind thoughtful delivery.",icon:Wrench,skills:[["IntelliJ IDEA",Code2],["VS Code",Monitor],["Postman",Network],["Claude Code",Bot],["Terminal",Terminal],["CI/CD",Cloud],["GitHub",GitBranch],["Netlify",Cloud],["Vercel",Cloud],["Eclipse",Code2]]},
- {title:"Distributed systems & performance",note:"Tools and concepts for scalable, observable applications.",icon:Network,skills:[["Microservices",Network],["Apache Kafka",Workflow],["SonarQube",ShieldCheck],["Apache JMeter",TestTube2]]}
+ {title:"Frontend engineering",note:"Interfaces that feel clear, fast and considered.",icon:Layout,skills:[["React",Code2],["TypeScript",Braces],["JavaScript",FileCode],["HTML5",Globe],["CSS3",Layout],["Tailwind CSS",Layers],["Next.js",Globe],["Redux Toolkit",Layers]]},
+ {title:"Backend & architecture",note:"Reliable application logic and modular systems.",icon:Server,skills:[["Java",Code2],["Spring Boot",Layers],["Spring Security",Shield],["Spring Data JPA",Database],["Hibernate",Database],["Spring Modulith",Network],["REST APIs",GitBranch],["Node.js",Server],["Express.js",Server]]},
+ {title:"Data & messaging",note:"Structured data, migrations and asynchronous workflows.",icon:Database,skills:[["PostgreSQL",Database],["MySQL",Database],["MongoDB",Database],["Flyway",GitBranch],["RabbitMQ",GitBranch],["SQL",Database],["Firebase",Cloud],["MySQL Workbench",Database],["JDBC",Code2],["JPA",Database]]},
+ {title:"Security & identity",note:"Authentication, authorization and access boundaries.",icon:Shield,skills:[["Keycloak",Lock],["OAuth2",Shield],["OpenID Connect",Lock],["JWT",Lock]]},
+ {title:"DevOps & quality",note:"Build, test, ship and improve with confidence.",icon:Server,skills:[["Docker",Server],["Jenkins",GitBranch],["Git",GitBranch],["JUnit 5",Wrench],["Mockito",Wrench],["AssertJ",Wrench],["Maven",Wrench]]},
+ {title:"Tools & workflow",note:"The everyday tools behind thoughtful delivery.",icon:Wrench,skills:[["IntelliJ IDEA",Code2],["VS Code",Monitor],["Postman",Network],["Claude Code",Code2],["Terminal",Terminal],["CI/CD",Cloud],["GitHub",GitBranch],["Netlify",Cloud],["Vercel",Cloud],["Eclipse",Code2]]},
+ {title:"Distributed systems & performance",note:"Tools and concepts for scalable, observable applications.",icon:Network,skills:[["Microservices",Network],["Apache Kafka",GitBranch],["SonarQube",Shield],["Apache JMeter",Wrench]]}
 ];
 
 export const Skills = () => (
