@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Sparkles } from "lucide-react";
 
 export const Hero = () => (
   <section id="home" className="relative min-h-[94vh] flex items-center overflow-hidden bg-[#080808] text-white pt-24">
@@ -19,7 +19,7 @@ export const Hero = () => (
         </p>
         <div className="mt-10 flex flex-col gap-4 sm:flex-row">
           <a href="#contact" className="inline-flex items-center justify-center gap-3 rounded-full bg-white px-7 py-4 text-sm font-semibold text-black transition hover:-translate-y-1 hover:bg-neutral-200">Discuss your project <ArrowUpRight size={18}/></a>
-          <a href="#projects" className="inline-flex items-center justify-center gap-3 rounded-full border border-white/20 px-7 py-4 text-sm font-semibold text-white transition hover:-translate-y-1 hover:border-white/60">Explore selected work <ArrowDownRight size={18}/></a>
+          <a href="#projects" className="inline-flex items-center justify-center gap-3 rounded-full border border-white/20 px-7 py-4 text-sm font-semibold text-white transition hover:-translate-y-1 hover:border-white/60">Explore selected work <ArrowDown size={18}/></a>
         </div>
         <div className="mt-12 flex flex-wrap items-center gap-5 text-neutral-400">
           <a aria-label="GitHub" href="https://github.com/surajshinde87" target="_blank" rel="noreferrer" className="transition hover:text-white"><Github size={19}/></a>
@@ -47,6 +47,6 @@ export const Hero = () => (
         </div>
       </motion.div>
     </div>
-    <a href="#services" aria-label="Scroll to services" className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 text-neutral-500 transition hover:text-white md:block"><ArrowDownRight size={22}/></a>
+    <a href="#services" aria-label="Scroll to services" className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 text-neutral-500 transition hover:text-white md:block"><ArrowDown size={22}/></a>
   </section>
 );
