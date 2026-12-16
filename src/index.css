@@ -4,3 +4,7 @@
 .section-light{background:#fff;color:#111}.eyebrow{font-size:11px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:#737373}.eyebrow:before{content:'';display:inline-block;width:25px;height:1px;background:#111;vertical-align:middle;margin-right:12px}.eyebrow-dark{color:#8a8a8a}.eyebrow-dark:before{background:#aaa}
 .section-heading{margin-top:22px;font-family:Manrope,sans-serif;font-size:clamp(2.5rem,5vw,4.6rem);font-weight:600;line-height:1.08;letter-spacing:-.055em}.section-heading-dark{color:#fff}.form-label{display:block;margin-bottom:9px;font-size:12px;font-weight:700;letter-spacing:.04em;color:#333}.form-control{display:block;width:100%;border:1px solid #dedede;border-radius:9px;background:#fff;padding:13px 14px;font-size:14px;color:#171717;outline:none;transition:border-color .2s,box-shadow .2s}.form-control:focus{border-color:#111;box-shadow:0 0 0 3px rgba(0,0,0,.06)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.contact-input{display:block;width:100%;border:1px solid rgba(255,255,255,.14);border-radius:10px;background:rgba(255,255,255,.04);padding:14px 15px;color:#fff;font-size:14px;outline:none;transition:border-color .2s,background .2s}
+.contact-input::placeholder{color:#737373}
+.contact-input:focus{border-color:rgba(255,255,255,.65);background:rgba(255,255,255,.07)}
+.contact-input:focus-visible{box-shadow:0 0 0 3px rgba(255,255,255,.08)}
