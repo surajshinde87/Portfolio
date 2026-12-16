@@ -37,7 +37,7 @@ export const Experience = () => (
       </div>
       <div className="relative mt-16 space-y-8 before:absolute before:bottom-10 before:left-[19px] before:top-8 before:w-px before:bg-neutral-300 lg:before:left-[2.1rem]">
         {roles.map((r,i)=>(
-          <motion.article key={r.number} initial={{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{duration:.65,delay:i*.08}} className="relative grid gap-7 pl-14 lg:grid-cols-[.34fr_1fr] lg:gap-12 lg:pl-28">
+          <motion.article key={r.number} initial={{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.12}} transition={{duration:.65,delay:i*.08}} className="relative grid gap-7 pl-14 lg:grid-cols-[.34fr_1fr] lg:gap-12 lg:pl-28" style={{perspective:"1400px"}}>
             <div className="absolute left-0 top-1 flex h-10 w-10 items-center justify-center rounded-full border border-neutral-300 bg-[#f1f0ed] font-mono text-[10px] text-neutral-500 shadow-[0_0_0_7px_#f1f0ed] lg:left-4">{r.number}</div>
             <div className="pt-1 lg:sticky lg:top-28 lg:self-start">
               <p className="font-mono text-[10px] uppercase tracking-[.2em] text-neutral-400">{r.kind}</p>
@@ -45,14 +45,14 @@ export const Experience = () => (
               <div className="mt-3 flex items-center gap-2 text-xs text-neutral-500"><Briefcase size={14}/>{r.company}</div>
               <div className="mt-7 hidden items-center gap-2 text-[10px] uppercase tracking-[.18em] text-neutral-400 lg:flex"><Layers size={13}/> Experience file</div>
             </div>
-            <div className="journal-card relative overflow-hidden rounded-2xl border border-neutral-200/90 bg-[#faf9f6] p-7 shadow-[0_14px_45px_rgba(0,0,0,.035)] sm:p-10">
-              <div className="absolute right-0 top-0 h-28 w-28 bg-[radial-gradient(circle_at_top_right,rgba(0,0,0,.055),transparent_70%)]"/>
+            <div whileHover={{y:-7,rotateX:1.2,rotateY:-.8,scale:1.006}} style={{transformStyle:"preserve-3d",transformOrigin:"center"}} className="journal-card group relative overflow-hidden rounded-2xl border border-neutral-200/90 bg-[#faf9f6] p-7 shadow-[0_14px_45px_rgba(0,0,0,.045)] transition-shadow duration-500 hover:shadow-[0_28px_75px_rgba(0,0,0,.12)] sm:p-10">
+              <div className="pointer-events-none absolute right-0 top-0 h-40 w-40 bg-[radial-gradient(circle_at_top_right,rgba(0,0,0,.075),transparent_70%)] transition-opacity duration-500 group-hover:opacity-70"/><div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent"/>
               <div className="relative flex flex-wrap items-start justify-between gap-3 border-b border-dashed border-neutral-200 pb-6">
                 <div><p className="font-mono text-[10px] uppercase tracking-[.2em] text-neutral-400">Field notes / {r.number}</p><h3 className="mt-3 font-[Manrope] text-2xl font-semibold tracking-tight sm:text-3xl">{r.role}</h3><p className="mt-3 max-w-2xl text-sm leading-7 text-neutral-500">{r.intro}</p></div>
                 <ArrowUpRight className="mt-1 text-neutral-300" size={20}/>
               </div>
               <div className="relative mt-6 space-y-0">
-                {r.points.map((p,j)=><div key={j} className="grid grid-cols-[2rem_1fr] gap-3 border-b border-neutral-100 py-4 last:border-0"><span className="pt-1 font-mono text-[10px] text-neutral-300">0{j+1}</span><p className="text-sm leading-7 text-neutral-600">{p}</p></div>)}
+                {r.points.map((p,j)=><div key={j} className="grid grid-cols-[2rem_1fr] gap-3 border-b border-neutral-100 py-4 last:border-0"><span className="pt-1 font-mono text-[10px] text-neutral-300 transition-colors duration-300 group-hover:text-neutral-700">0{j+1}</span><p className="text-sm leading-7 text-neutral-600 transition-colors duration-300 group-hover:text-neutral-800">{p}</p></div>)}
               </div>
               <div className="relative mt-7 border-t border-dashed border-neutral-200 pt-5"><p className="mb-3 font-mono text-[9px] uppercase tracking-[.22em] text-neutral-400">Tools & technologies</p><div className="flex flex-wrap gap-2">{r.stack.map(s=><span key={s} className="rounded-md border border-neutral-200 bg-white px-3 py-1.5 text-[10px] font-medium text-neutral-600">{s}</span>)}</div></div>
             </div>
