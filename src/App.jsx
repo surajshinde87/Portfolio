@@ -10,23 +10,5 @@ import { Experience } from "./components/Experience";
 import { Services } from "./components/Services";
 import { Process } from "./components/Process";
 import { ProjectBrief } from "./components/ProjectBrief";
-
-export default function App() {
-  return (
-    <div className="min-h-screen bg-white text-neutral-950 antialiased">
-      <Navbar />
-      <main>
-        <Hero />
-        <Services />
-        <Projects />
-        <Process />
-        <About />
-        <Experience />
-        <Skills />
-        <ProjectBrief />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
-  );
-}
+import { FAQ } from "./components/FAQ";
+export default function App(){return <div className="min-h-screen bg-white text-neutral-950 antialiased"><Navbar/><main><Hero/><Services/><Projects/><Process/><About/><Experience/><Skills/><ProjectBrief/><FAQ/><Contact/></main><Footer/></div>;}
