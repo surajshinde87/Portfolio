@@ -52,7 +52,7 @@ export const Experience = () => (
                 <ArrowUpRight className="mt-1 text-neutral-300" size={20}/>
               </div>
               <div className="relative mt-6 space-y-0">
-                {r.points.map((p,j)=><div key={j} className="grid grid-cols-[2rem_1fr] gap-3 border-b border-neutral-100 py-4 last:border-0"><span className="pt-1 font-mono text-[10px] text-neutral-300">0{j+1}</span><p className="text-sm leading-7 text-neutral-650">{p}</p></div>)}
+                {r.points.map((p,j)=><div key={j} className="grid grid-cols-[2rem_1fr] gap-3 border-b border-neutral-100 py-4 last:border-0"><span className="pt-1 font-mono text-[10px] text-neutral-300">0{j+1}</span><p className="text-sm leading-7 text-neutral-600">{p}</p></div>)}
               </div>
               <div className="relative mt-7 border-t border-dashed border-neutral-200 pt-5"><p className="mb-3 font-mono text-[9px] uppercase tracking-[.22em] text-neutral-400">Tools & technologies</p><div className="flex flex-wrap gap-2">{r.stack.map(s=><span key={s} className="rounded-md border border-neutral-200 bg-white px-3 py-1.5 text-[10px] font-medium text-neutral-600">{s}</span>)}</div></div>
             </div>
